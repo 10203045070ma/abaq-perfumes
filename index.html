@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عبق | عطور وعود وبخور</title>
+<meta name="description" content="عبق: عطور رجالية ونسائية وعود وبخور فاخرة.">
+<style>
+  /* لوحة ألوان مبسّطة: أرجواني داكن + ذهبي + كريمي */
+  :root{
+    --bg:#faf7f2;
+    --surface:#ffffff;
+    --soft:#f2ebe2;
+    --line:#e6dccf;
+    --ink:#2a2230;
+    --muted:#7b7080;
+    --plum:#5e2a4a;
+    --plum-dark:#46203a;
+    --gold:#b08a3e;
+    --ok:#2f7d52;
+    --err:#b3261e;
+    --radius:18px;
+    --shadow:0 8px 24px rgba(70,32,58,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;font-size:16.5px;
+  }
+  a{color:inherit;text-decoration:none}
+  button,input,textarea{font:inherit;color:inherit}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  section{padding:60px 0}
+  h1,h2,h3{line-height:1.4}
+  .title{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800}
+  .title::before{content:"";display:inline-block;width:4px;height:1.1em;background:var(--gold);border-radius:2px;margin-inline-end:10px;vertical-align:-.15em}
+  .sub{color:var(--muted);margin:4px 0 28px}
+
+  /* ===== الرأس ===== */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mark{width:44px;height:44px;border-radius:12px;background:var(--plum);display:grid;place-items:center}
+  .logo .txt b{display:block;font-size:1.35rem;font-weight:800;line-height:1.1}
+  .logo .txt small{font-size:.78rem;color:var(--muted)}
+  nav#nav ul{list-style:none;display:flex;gap:26px}
+  nav#nav a{display:block;padding:24px 2px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;transition:.2s}
+  nav#nav a:hover,nav#nav a.active{color:var(--ink);border-color:var(--plum)}
+  .actions{display:flex;gap:10px;align-items:center}
+  .icon-btn{position:relative;display:inline-flex;align-items:center;gap:8px;height:42px;min-width:42px;padding:0 12px;justify-content:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer;transition:.2s}
+  .icon-btn:hover{border-color:var(--plum)}
+  .badge{position:absolute;top:-8px;inset-inline-start:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--plum);color:#fff;font-size:.78rem;font-weight:700;display:grid;place-items:center;transition:transform .25s}
+  .badge.bump{transform:scale(1.35)}
+  .menu-toggle{display:none}
+
+  /* ===== الترحيب ===== */
+  .hero{background:linear-gradient(135deg,#efe3d3 0%,#e4d0c4 55%,#d9c1c6 100%);padding:84px 0;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(176,138,62,.25),transparent 70%)}
+  .hero .container{position:relative;z-index:1}
+  .hero small{color:var(--gold);font-weight:700;letter-spacing:.5px}
+  .hero h1{font-size:clamp(2rem,5.6vw,3.3rem);font-weight:800;margin:6px 0 12px;max-width:640px}
+  .hero h1 em{font-style:normal;color:var(--plum)}
+  .hero p{color:#5d5262;max-width:520px;margin-bottom:26px}
+  .btn{display:inline-block;background:var(--plum);color:#fff;border:1.5px solid var(--plum);border-radius:12px;padding:12px 28px;font-weight:700;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--plum-dark)}
+  .btn.ghost{background:transparent;color:var(--plum)}
+  .btn.ghost:hover{background:var(--plum);color:#fff}
+  .delivery{display:flex;align-items:center;gap:8px;margin-top:22px;color:#6b5a3a;font-size:.92rem}
+
+  /* ===== التصنيفات والبحث ===== */
+  .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:0 16px 0 44px}
+  .search input:focus{outline:none;border-color:var(--plum)}
+  .search svg{position:absolute;inset-inline-end:auto;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 20px;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--plum);color:var(--plum)}
+  .chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+
+  /* ===== المنتجات ===== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .pic{aspect-ratio:4/3.4;background:linear-gradient(160deg,#f1e4d6,#e5cfc1);display:grid;place-items:center}
+  .pic{overflow:hidden}
+  .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .pic img{object-position:center 50%}
+  .card:hover .pic img{transform:scale(1.04)}
+  .pic svg{height:86%;width:auto;filter:drop-shadow(0 14px 12px rgba(70,32,58,.18))}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+  .cat{color:var(--gold);font-weight:700;font-size:.85rem}
+  .body h3{font-size:1.12rem;font-weight:700}
+  .note{color:var(--muted);font-size:.88rem;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+  .size{background:var(--soft);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:600}
+  .price{font-weight:800;color:var(--plum);font-size:1.15rem}
+  .stock{color:var(--ok);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:5px;margin-top:4px}
+  .stock::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .card .btn{margin-top:14px;width:100%;text-align:center;padding:10px}
+  .none{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+
+  /* ===== من نحن ===== */
+  .about{background:var(--surface);border-block:1px solid var(--line)}
+  .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about-art{background:linear-gradient(160deg,#efe3d3,#dcc3c8);border-radius:var(--radius);min-height:280px;display:grid;place-items:center}
+  .about p{color:var(--muted);margin-bottom:12px}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
+  .stats strong{display:block;font-size:1.6rem;color:var(--plum)}
+  .stats span{color:var(--muted);font-size:.9rem}
+
+  /* ===== التواصل ===== */
+  form{max-width:580px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:700;margin-bottom:5px;font-size:.95rem}
+  input.in,textarea.in{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:11px 14px}
+  textarea.in{min-height:130px;resize:vertical}
+  .in:focus{outline:none;border-color:var(--plum);background:#fff}
+  .in[aria-invalid="true"]{border-color:var(--err);background:#fff8f7}
+  .in.valid{border-color:var(--ok)}
+  .error{color:var(--err);font-size:.85rem;margin-top:4px;min-height:1.2em}
+  .form-msg{margin-top:12px;text-align:center;font-weight:700;color:var(--ok)}
+
+  /* ===== التذييل ===== */
+  footer{background:var(--plum-dark);color:#e8dbe2;padding:36px 0 22px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  footer b{color:#fff;font-size:1.2rem}
+  footer a:hover{color:var(--gold)}
+  footer ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
+  .copy{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;text-align:center;font-size:.88rem;color:#c9b5c1}
+
+  /* ===== السلة ===== */
+  .overlay{position:fixed;inset:0;background:rgba(30,15,25,.45);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;bottom:0;left:0;width:min(390px,92%);background:var(--bg);z-index:100;transform:translateX(-105%);transition:.3s;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .drawer .dh h3{font-size:1.15rem}
+  .close{background:none;border:0;font-size:1.7rem;cursor:pointer}
+  .items{flex:1;overflow:auto;padding:8px 18px}
+  .item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .item .info{flex:1}.item small{color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--plum);background:#fff;color:var(--plum);cursor:pointer}
+  .empty{text-align:center;color:var(--muted);margin-top:50px}
+  .total{display:flex;justify-content:space-between;padding:16px 18px;font-weight:800;border-top:1px solid var(--line)}
+  .drawer .btn{margin:0 18px 18px;text-align:center}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:var(--plum-dark);color:#fff;padding:10px 22px;border-radius:999px;transition:.3s;z-index:120;font-size:.92rem}
+  .toast.show{transform:translate(-50%,0)}
+
+  /* ===== متجاوب ===== */
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    section{padding:42px 0}
+    .menu-toggle{display:inline-flex}
+    nav#nav{position:absolute;top:100%;inset-inline:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+    nav#nav.open{display:block}
+    nav#nav ul{flex-direction:column;gap:0;padding:6px 4%}
+    nav#nav a{padding:13px 0;border-bottom:0}
+    .grid{gap:14px}
+    .about-wrap{grid-template-columns:1fr}
+    .hero{padding:56px 0}
+    .logo .txt small{display:none}
+  }
+  @media (max-width:420px){
+    .grid{grid-template-columns:1fr} 
+  }
+      .pic img{scale:1;translate:0 -8%}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="container nav">
+    <a href="#home" class="logo" aria-label="عبق - الصفحة الرئيسية">
+      <span class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e7c97f" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6M10 3v3M14 3v3M8 8h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 11.5c1.4 1.3 1.4 2.8 0 4-1.4-1.2-1.4-2.7 0-4z"/></svg>
+      </span>
+      <span class="txt"><b>عبق</b><small>عطور تُشبهك</small></span>
+    </a>
+
+    <nav id="nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#products">العطور</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <!-- عداد السلة -->
+      <button class="icon-btn" id="openCart" aria-label="فتح السلة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount" aria-live="polite">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <small>مجموعة الشتاء الجديدة</small>
+      <h1>اترك <em>أثرًا</em> لا يُنسى في كل مكان</h1>
+      <p>عطور رجالية ونسائية، وعود وبخور مختارة بعناية من أجود المكونات، لتمنحك حضورًا يدوم.</p>
+      <a href="#products" class="btn">اكتشف العطور</a>
+      <div class="delivery">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
+        توصيل لجميع المدن خلال 2–4 أيام عمل
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <h2 class="title">اختر عطرك</h2>
+      <p class="sub"><span id="resultCount">6</span> منتجات</p>
+      <div class="tools">
+        <div class="search">
+          <input type="search" id="search" placeholder="ابحث باسم العطر…" aria-label="ابحث عن عطر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="التصنيفات">
+          <button class="chip on" data-cat="الكل">الكل</button>
+          <button class="chip" data-cat="رجالي">رجالي</button>
+          <button class="chip" data-cat="نسائي">نسائي</button>
+          <button class="chip" data-cat="عود">عود</button>
+          <button class="chip" data-cat="بخور">بخور</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-wrap">
+      <div class="about-art" aria-hidden="true">
+        <svg viewBox="0 0 120 150" height="210"><use href="#b-oud"/></svg>
+      </div>
+      <div>
+        <h2 class="title">من نحن</h2>
+        <p style="margin-top:12px">«عبق» متجر متخصص بالعطور الراقية، يجمع بين الروائح العصرية والعود والبخور الأصيل. نختار كل منتج بعناية، ونهتم بأن يصلك أصليًا ومغلّفًا بأناقة.</p>
+        <p>نؤمن أن العطر توقيعٌ شخصي، ولذلك نساعدك على اختيار ما يشبهك سواء لنفسك أو هدية لمن تحب.</p>
+        <div class="stats">
+          <div><strong>100%</strong><span>منتجات أصلية</span></div>
+          <div><strong>+2,000</strong><span>عميل راضٍ</span></div>
+          <div><strong>2–4</strong><span>أيام للتوصيل</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="title" style="text-align:center">تواصل معنا</h2>
+      <p class="sub" style="text-align:center">يسعدنا خدمتك والإجابة عن استفساراتك</p>
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input class="in" id="name" name="name" type="text" autocomplete="name" aria-describedby="err-name">
+          <div class="error" id="err-name" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input class="in" id="email" name="email" type="email" dir="ltr" style="text-align:right" autocomplete="email" aria-describedby="err-email">
+          <div class="error" id="err-email" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="message">الرسالة</label>
+          <textarea class="in" id="message" name="message" aria-describedby="err-message"></textarea>
+          <div class="error" id="err-message" role="alert"></div>
+        </div>
+        <button class="btn" type="submit" style="width:100%">إرسال الرسالة</button>
+        <div class="form-msg" id="formMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div><b>عبق</b><p style="font-size:.92rem">عطور تُشبهك، وحضور يدوم.</p></div>
+      <ul>
+        <li><a href="#products">العطور</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="copy">© <span id="year"></span> عبق. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="سلة المشتريات">
+  <div class="dh"><h3>سلة المشتريات</h3><button class="close" id="closeCart" aria-label="إغلاق">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="total"><span>المجموع</span><span id="total">0 ₪</span></div>
+  <button class="btn" id="checkout">إتمام الطلب</button>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- رسومات الزجاجات (SVG مضمّنة بدون صور خارجية) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#d9b866"/><stop offset=".5" stop-color="#f2dc9a"/><stop offset="1" stop-color="#b08a3e"/></linearGradient>
+    <linearGradient id="dark" x1="0" x2="1"><stop offset="0" stop-color="#2b1a26"/><stop offset=".5" stop-color="#4d3043"/><stop offset="1" stop-color="#22141d"/></linearGradient>
+    <g id="b-oud"><rect x="44" y="6" width="32" height="26" rx="4" fill="url(#gold)"/><rect x="52" y="30" width="16" height="10" fill="#b08a3e"/><path d="M26 44h68a8 8 0 0 1 8 8v78a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V52a8 8 0 0 1 8-8z" fill="url(#dark)"/><rect x="36" y="70" width="48" height="40" rx="3" fill="none" stroke="#d9b866" stroke-width="1.2"/><path d="M60 78c6 6 6 14 0 20-6-6-6-14 0-20z" fill="none" stroke="#d9b866" stroke-width="1.2"/></g>
+  </defs>
+</svg>
+
+<script>
+  /* ---------- البيانات ---------- */
+  // type: شكل الزجاجة، c1/c2: لون السائل، cap: لون الغطاء
+  const products = [
+    {id:1, name:"212 vip",       cat:"رجالي", note:"عطري عشبي · لافندر · فانيلا", size:"100 مل", price:85, img:"images/212vip.jpg", type:"rect",  c1:"#3a2b57", c2:"#6b4c8f", cap:"#2b1a26"},
+    {id:2, name:"Acqua di Gio",      cat:"رجالي", note:"حمضي ·  عطري عشبي · مائي",       size:"75 مل",  price:95, img:"images/Acqua-di-Gio.webp", type:"round", c1:"#c4627f", c2:"#efb3c2", cap:"gold"},
+    {id:3, name:"Black Opium-Yves Saint Laurent",        cat:"نسائي",   note:"  فانيلا · قهوة · حلو ",   size:"50 مل", img:"images/Black Opium-Yves Saint Laurent.webp", price:140, type:"oud",   c1:"#4d3043", c2:"#7a5468", cap:"gold"},
+    {id:4, name:"Interlude Man Amouage",    cat:"عود",  note:"عطر فاخر بالعنبر والمسك",    size:"40 غ",   price:45, img:"images/Interlude-Man-Amouage.webp",  type:"jar",   c1:"#7a5230", c2:"#b88a52", cap:"gold"},
+    {id:5, name:"Versace Bright Crystal",     cat:"نسائي", note:"زهري · مائي · فاكهي", size:"100 مل", price:78, img:"images/BrightCrystalVersace.webp" , type:"tall",  c1:"#d99a4e", c2:"#f5d49a", cap:"#5e2a4a"},
+    {id:6, name:"Invictus Victory",            cat:"رجالي", note:"خشبي · جلدي · توابل دافئة",    size:"100 مل", price:90,img:"images/Invictus-Victory.webp" , type:"flat",  c1:"#5b4636", c2:"#a07f5e", cap:"#2b1a26"}
+  ];
+
+  /* ---------- رسم الزجاجة ---------- */
+  function bottle(p){
+    const cap = p.cap === "gold" ? "url(#gold)" : p.cap;
+    const liq = `<linearGradient id="l${p.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.c2}"/><stop offset="1" stop-color="${p.c1}"/></linearGradient>`;
+    const shine = `fill="url(#glass)"`;
+    let body = "";
+    switch(p.type){
+      case "round":
+        body = `<rect x="52" y="8" width="26" height="22" rx="4" fill="${cap}"/><rect x="58" y="28" width="14" height="10" fill="#b08a3e"/>
+                <circle cx="65" cy="88" r="46" fill="url(#l${p.id})"/><circle cx="65" cy="88" r="46" ${shine}/>
+                <circle cx="65" cy="88" r="20" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>`; break;
+      case "tall":
+        body = `<rect x="48" y="6" width="24" height="30" rx="3" fill="${cap}"/><rect x="55" y="34" width="10" height="8" fill="#b08a3e"/>
+                <rect x="34" y="42" width="52" height="106" rx="10" fill="url(#l${p.id})"/><rect x="34" y="42" width="52" height="106" rx="10" ${shine}/>
+                <rect x="44" y="78" width="32" height="30" rx="2" fill="#fff" fill-opacity=".7"/>`; break;
+      case "flat":
+        body = `<rect x="38" y="6" width="40" height="24" rx="3" fill="${cap}"/><rect x="52" y="28" width="12" height="9" fill="#b08a3e"/>
+                <rect x="14" y="38" width="88" height="106" rx="8" fill="url(#l${p.id})"/><rect x="14" y="38" width="88" height="106" rx="8" ${shine}/>
+                <rect x="30" y="74" width="56" height="34" rx="2" fill="#fff" fill-opacity=".72"/>`; break;
+      case "oud":
+        body = `<rect x="44" y="6" width="32" height="26" rx="4" fill="url(#gold)"/><rect x="52" y="30" width="16" height="10" fill="#b08a3e"/>
+                <path d="M26 44h68a8 8 0 0 1 8 8v78a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V52a8 8 0 0 1 8-8z" fill="url(#dark)"/>
+                <rect x="36" y="70" width="48" height="40" rx="3" fill="none" stroke="#d9b866" stroke-width="1.2"/>
+                <path d="M60 78c6 6 6 14 0 20-6-6-6-14 0-20z" fill="none" stroke="#d9b866" stroke-width="1.2"/>`; break;
+      case "jar":
+        body = `<path d="M20 52h80l-6 82a10 10 0 0 1-10 9H36a10 10 0 0 1-10-9z" fill="url(#l${p.id})"/><path d="M20 52h80l-6 82a10 10 0 0 1-10 9H36a10 10 0 0 1-10-9z" ${shine}/>
+                <rect x="14" y="36" width="92" height="20" rx="6" fill="url(#gold)"/><rect x="48" y="24" width="24" height="14" rx="5" fill="#b08a3e"/>
+                <path d="M60 78c8 7 8 17 0 24-8-7-8-17 0-24z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>`; break;
+      default: // rect
+        body = `<rect x="42" y="6" width="36" height="26" rx="3" fill="${cap}"/><rect x="54" y="30" width="12" height="9" fill="#b08a3e"/>
+                <rect x="22" y="38" width="76" height="106" rx="9" fill="url(#l${p.id})"/><rect x="22" y="38" width="76" height="106" rx="9" ${shine}/>
+                <rect x="34" y="74" width="52" height="34" rx="2" fill="#fff" fill-opacity=".72"/>
+                <path d="M60 82c5 5 5 11 0 16-5-5-5-11 0-16z" fill="#b08a3e" fill-opacity=".8"/>`;
+    }
+    return `<svg viewBox="0 0 120 150" role="img" aria-label="زجاجة ${p.name}"><defs>${liq}</defs>${body}</svg>`;
+  }
+
+  /* ---------- أدوات ---------- */
+  const $ = id => document.getElementById(id);
+  const money = n => n.toLocaleString("en-US") + " ₪";
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem("abaq-cart")) || {}; } catch(e){}
+  const persist = () => { try { localStorage.setItem("abaq-cart", JSON.stringify(cart)); } catch(e){} };
+
+  function toast(t){
+    const el = $("toast"); el.textContent = t; el.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  /* ---------- عرض المنتجات والتصفية ---------- */
+  let cat = "الكل", q = "";
+  function renderProducts(){
+    const list = products.filter(p =>
+      (cat === "الكل" || p.cat === cat) && (p.name.includes(q) || p.note.includes(q)));
+    $("resultCount").textContent = list.length;
+    $("grid").innerHTML = list.length ? list.map(p => `
+      <article class="card">
+        <div class="pic">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : bottle(p)}</div>
+        <div class="body">
+          <span class="cat">${p.cat}</span>
+          <h3>${p.name}</h3>
+          <p class="note">${p.note}</p>
+          <div class="meta"><span class="size">${p.size}</span><span class="price">${money(p.price)}</span></div>
+          <span class="stock">متوفر</span>
+          <button class="btn ghost add" data-id="${p.id}">أضف للسلة</button>
+        </div>
+      </article>`).join("") : '<p class="none">لا توجد نتائج مطابقة لبحثك.</p>';
+  }
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+    b.classList.add("on"); cat = b.dataset.cat; renderProducts();
+  });
+  $("search").addEventListener("input", e => { q = e.target.value.trim(); renderProducts(); });
+
+  /* ---------- السلة والعداد ---------- */
+  function renderCart(){
+    const ids = Object.keys(cart);
+    let total = 0, count = 0;
+    $("items").innerHTML = ids.length ? ids.map(id => {
+      const p = products.find(x => x.id == id), n = cart[id];
+      total += p.price * n; count += n;
+      return `<div class="item">
+        <div class="info"><b>${p.name}</b><br><small>${p.size} · ${money(p.price)}</small></div>
+        <div class="qty">
+          <button data-act="inc" data-id="${id}" aria-label="زيادة">+</button>
+          <span>${n}</span>
+          <button data-act="dec" data-id="${id}" aria-label="إنقاص">−</button>
+        </div></div>`;
+    }).join("") : '<p class="empty">سلتك فارغة حاليًا</p>';
+    $("total").textContent = money(total);
+    const badge = $("cartCount");
+    badge.textContent = count;
+    badge.classList.add("bump"); setTimeout(() => badge.classList.remove("bump"), 250);
+    persist();
+  }
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest(".add"); if(!b) return;
+    const id = b.dataset.id; cart[id] = (cart[id] || 0) + 1;
+    renderCart(); toast("تمت الإضافة إلى السلة ✓");
+  });
+  $("items").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]"); if(!b) return;
+    const id = b.dataset.id; cart[id] += b.dataset.act === "inc" ? 1 : -1;
+    if(cart[id] <= 0) delete cart[id];
+    renderCart();
+  });
+  const openCart  = () => { $("drawer").classList.add("open"); $("overlay").classList.add("open"); };
+  const closeCart = () => { $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); };
+  $("openCart").onclick = openCart; $("closeCart").onclick = closeCart; $("overlay").onclick = closeCart;
+  document.addEventListener("keydown", e => { if(e.key === "Escape") closeCart(); });
+  $("checkout").onclick = () => {
+    if(!Object.keys(cart).length){ toast("السلة فارغة"); return; }
+    cart = {}; renderCart(); closeCart(); toast("شكرًا لك! سنتواصل معك لتأكيد الطلب");
+  };
+
+  /* ---------- قائمة الجوال ---------- */
+  $("menuToggle").onclick = () => {
+    const open = $("nav").classList.toggle("open");
+    $("menuToggle").setAttribute("aria-expanded", open);
+  };
+  $("nav").addEventListener("click", e => { if(e.target.tagName === "A") $("nav").classList.remove("open"); });
+
+  /* ---------- التحقق من نموذج التواصل ---------- */
+  const rules = {
+    name: v => !v ? "الرجاء إدخال الاسم." : v.length < 2 ? "الاسم قصير جدًا، اكتب حرفين على الأقل." : "",
+    email: v => !v ? "الرجاء إدخال البريد الإلكتروني." : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "صيغة البريد الإلكتروني غير صحيحة، مثال: name@example.com" : "",
+    message: v => !v ? "الرجاء كتابة رسالتك." : v.length < 10 ? "الرسالة قصيرة، اكتب 10 أحرف على الأقل." : ""
+  };
+  const form = $("contactForm");
+  function check(field){
+    const el = form.elements[field], err = rules[field](el.value.trim());
+    $("err-" + field).textContent = err;
+    el.setAttribute("aria-invalid", err ? "true" : "false");
+    el.classList.toggle("valid", !err);
+    return !err;
+  }
+  Object.keys(rules).forEach(f => {
+    form.elements[f].addEventListener("blur", () => check(f));
+    form.elements[f].addEventListener("input", () => {
+      if(form.elements[f].getAttribute("aria-invalid") === "true") check(f);
+    });
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    $("formMsg").textContent = "";
+    const results = Object.keys(rules).map(check);
+    if(results.includes(false)){
+      const firstBad = Object.keys(rules).find(f => form.elements[f].getAttribute("aria-invalid") === "true");
+      form.elements[firstBad].focus(); return;
+    }
+    $("formMsg").textContent = "تم استلام رسالتك بنجاح، شكرًا " + form.elements.name.value.trim() + "!";
+    form.reset();
+    Object.keys(rules).forEach(f => { form.elements[f].classList.remove("valid"); form.elements[f].removeAttribute("aria-invalid"); });
+  });
+
+  $("year").textContent = new Date().getFullYear();
+  renderProducts(); renderCart();
+</script>
+</body>
+</html>
